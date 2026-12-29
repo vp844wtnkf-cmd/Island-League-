@@ -1,0 +1,127 @@
+
+"use client";
+
+import { useState } from "react";
+
+export default function Home() {
+  const [nickname, setNickname] = useState("");
+  const [comune, setComune] = useState("");
+
+  function handleStart(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (!nickname.trim() || !comune.trim()) {
+      alert("Inserisci nickname e comune!");
+      return;
+    }
+
+    alert("Benvenuto " + nickname + " di " + comune + "! Preparati alla sfida.");
+  }
+
+  return (
+    <main style={{
+      minHeight: "100vh",
+      background: "linear-gradient(160deg, #062d27, #087b57, #12a875)",
+      color: "white",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "24px",
+      fontFamily: "Arial, sans-serif"
+    }}>
+      <div style={{
+        width: "100%",
+        maxWidth: "430px",
+        textAlign: "center"
+      }}>
+        <div style={{ fontSize: "65px" }}>🏝️</div>
+
+        <h1 style={{
+          fontSize: "42px",
+          fontWeight: 900,
+          letterSpacing: "2px",
+          marginBottom: "5px"
+        }}>
+          ISLAND LEAGUE
+        </h1>
+
+        <p style={{
+          color: "#d1fae5",
+          fontSize: "16px",
+          marginBottom: "35px"
+        }}>
+          Un'isola. Tanti comuni. Una sola sfida!
+        </p>
+
+        <div style={{
+          background: "white",
+          color: "#123b30",
+          padding: "28px",
+          borderRadius: "22px",
+          boxShadow: "0 15px 40px #001c1640"
+        }}>
+          <h2 style={{ marginTop: 0 }}>
+            Entra nell'arena
+          </h2>
+
+          <p style={{ color: "#64748b", fontSize: "14px" }}>
+            Scegli il tuo nickname e rappresenta il tuo comune.
+          </p>
+
+          <form onSubmit={handleStart}>
+            <input
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value)}
+              placeholder="Il tuo nickname"
+              maxLength={20}
+              style={inputStyle}
+            />
+
+            <input
+              value={comune}
+              onChange={(e) => setComune(e.target.value)}
+              placeholder="Scrivi il tuo comune"
+              maxLength={60}
+              style={inputStyle}
+            />
+
+            <button type="submit" style={{
+              width: "100%",
+              padding: "17px",
+              background: "#07945f",
+              color: "white",
+              border: "none",
+              borderRadius: "12px",
+              fontSize: "17px",
+              fontWeight: "bold",
+              cursor: "pointer",
+              marginTop: "10px"
+            }}>
+              INIZIA LA SFIDA ⚔️
+            </button>
+          </form>
+        </div>
+
+        <p style={{
+          marginTop: "28px",
+          color: "#d1fae5",
+          fontSize: "13px"
+        }}>
+          🏆 Sfida gli altri comuni della Sardegna
+        </p>
+      </div>
+    </main>
+  );
+}
+
+const inputStyle = {
+  width: "100%",
+  boxSizing: "border-box" as const,
+  padding: "16px",
+  marginBottom: "14px",
+  border: "1px solid #dbe5df",
+  borderRadius: "11px",
+  fontSize: "16px",
+  outline: "none",
+  color: "#123b30"
+};
